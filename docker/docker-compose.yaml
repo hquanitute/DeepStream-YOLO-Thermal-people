@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  ultralytics:
+    image: ultralytics/ultralytics:latest
+    container_name: ultralytics-quanho
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    network_mode: host
+    ipc: host
+    volumes:
+      - /home/binhtran/work/dev/training-ml/quanho/final-assignment:/app
+    environment:
+      - WANDB_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxx
+      - ROBOFLOW_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxx
+    # Execute the combined commands using a shell
+    command: >
+      /bin/sh -c "pip install -r requirements.txt && python main.py"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
